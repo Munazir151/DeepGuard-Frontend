@@ -45,17 +45,14 @@ export default function ExtensionShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-16 animate-fade-in"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <Chrome className="w-12 h-12 text-primary" />
+            <Chrome className="w-12 h-12 text-primary drop-shadow-lg" />
             <h2 className="text-4xl md:text-5xl font-bold">
-              Chrome Extension
+              Chrome <span className="text-primary">Extension</span>
             </h2>
           </div>
-          <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
-            Protect yourself from deepfakes while browsing social media. Install DeepGuard extension for real-time detection on Instagram, Facebook, and more.
-          </p>
         </motion.div>
 
         {/* Extension Preview */}
@@ -64,9 +61,9 @@ export default function ExtensionShowcase() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-16"
+          className="mb-16 animate-slide-up"
         >
-          <div className="bg-card border border-border rounded-2xl p-8 shadow-2xl">
+          <div className="bg-card border border-border rounded-2xl p-8 shadow-2xl hover:shadow-[0_20px_50px_rgba(var(--primary),0.15)] transition-all duration-500">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               {/* Left: Extension Info */}
               <div>
@@ -76,32 +73,32 @@ export default function ExtensionShowcase() {
                 </p>
                 
                 <div className="space-y-3 mb-6">
-                  <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-300">
+                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary/30 transition-colors">
                       <CheckCircle className="w-4 h-4 text-primary" />
                     </div>
                     <div>
-                      <p className="font-semibold">Continuous Video Monitoring</p>
+                      <p className="font-semibold group-hover:text-primary transition-colors">Continuous Video Monitoring</p>
                       <p className="text-sm text-foreground/70">Scans every 3 seconds while video plays</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-300">
+                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary/30 transition-colors">
                       <CheckCircle className="w-4 h-4 text-primary" />
                     </div>
                     <div>
-                      <p className="font-semibold">Click-to-Scan Images</p>
+                      <p className="font-semibold group-hover:text-primary transition-colors">Click-to-Scan Images</p>
                       <p className="text-sm text-foreground/70">Shield icon appears on post images</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-300">
+                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary/30 transition-colors">
                       <CheckCircle className="w-4 h-4 text-primary" />
                     </div>
                     <div>
-                      <p className="font-semibold">Detailed Results on Hover</p>
+                      <p className="font-semibold group-hover:text-primary transition-colors">Detailed Results on Hover</p>
                       <p className="text-sm text-foreground/70">View confidence, frequency score, processing time</p>
                     </div>
                   </div>
@@ -110,7 +107,7 @@ export default function ExtensionShowcase() {
                 <a
                   href="/chrome-extension/INSTALL.md"
                   target="_blank"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
                 >
                   <Chrome className="w-5 h-5" />
                   Installation Guide
@@ -119,7 +116,7 @@ export default function ExtensionShowcase() {
 
               {/* Right: Visual Representation */}
               <div className="relative">
-                <div className="aspect-video bg-linear-to-br from-primary/10 to-purple-500/10 rounded-lg border border-border p-4">
+                <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 rounded-lg border border-border p-4">
                   <div className="h-full flex flex-col justify-between">
                     {/* Browser Chrome */}
                     <div className="flex items-center gap-2 mb-4">
@@ -136,13 +133,13 @@ export default function ExtensionShowcase() {
                     {/* Mock Interface */}
                     <div className="flex-1 bg-background/30 rounded border border-border/50 p-4 relative overflow-hidden">
                       {/* Scan Icon */}
-                      <div className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-linear-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg">
+                      <div className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-lg shadow-primary/50 hover:scale-110 transition-transform cursor-pointer">
                         <Shield className="w-6 h-6 text-white" />
                       </div>
 
                       {/* Result Badge */}
                       <div className="absolute top-3 right-3">
-                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg shadow-green-500/50 animate-fade-in">
                           <CheckCircle className="w-3 h-3" />
                           REAL
                         </div>
@@ -184,12 +181,12 @@ export default function ExtensionShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-shadow"
+                className="bg-card border border-border rounded-xl p-6 shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 group hover:-translate-y-1"
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors group-hover:scale-110 transition-transform">
                   <Icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+                <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">{feature.title}</h3>
                 <p className="text-foreground/70 text-sm">{feature.description}</p>
               </motion.div>
             )

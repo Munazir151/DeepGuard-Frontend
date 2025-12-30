@@ -35,26 +35,27 @@ export default function Hero() {
               <div className="flex flex-col sm:flex-row gap-4 mb-12 justify-center lg:justify-start">
                 <Button
                   size="lg"
-                  className="bg-primary hover:bg-primary/90 text-lg px-8 hover:shadow-lg hover:shadow-primary/50 transition-all"
+                  className="bg-primary hover:bg-primary/90 text-lg px-8 shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
                   onClick={() => {
                     const demoSection = document.getElementById("demo")
                     demoSection?.scrollIntoView({ behavior: "smooth" })
                   }}
                 >
                   Start Detecting
-                  <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </Button>
                 <Button
                   size="lg"
-                  className="bg-primary hover:bg-primary/90 text-lg px-8 hover:shadow-lg hover:shadow-primary/50 transition-all"
+                  variant="outline"
+                  className="border-2 text-lg px-8 shadow-lg hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
                   onClick={() => {
                     const extensionSection = document.querySelector('#extension-showcase')
                     extensionSection?.scrollIntoView({ behavior: "smooth" })
                   }}
                 >
-                  <svg className="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="mr-2 w-5 h-5 transition-transform group-hover:rotate-12" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm15 0h3v3h-3v-3zm-2-2h7v3h-7v-3zm0 5h3v3h-3v-3zm2 2v3h3v-3h-3z"/>
                   </svg>
                   Chrome Extension
@@ -67,12 +68,12 @@ export default function Hero() {
             <div className="w-full flex justify-center lg:justify-end lg:-mt-6">
               <div className="relative w-full sm:w-4/5 md:w-3/4 lg:w-lg flex flex-col gap-4">
                 {/* Laptop lid */}
-                <div className="rounded-t-xl border border-border bg-card shadow-2xl overflow-hidden">
+                <div className="rounded-t-xl border border-border bg-card shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group">
                   {/* Laptop header */}
                   <div className="flex items-center gap-2 px-3 py-2 border-b border-border bg-muted/50">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-400/70 shadow-sm shadow-red-400/50" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70 shadow-sm shadow-yellow-400/50" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-400/70 shadow-sm shadow-green-400/50" />
                     <div className="ml-auto text-xs text-foreground/50">Deepfake Analyzer</div>
                   </div>
                   {/* Screen */}
@@ -132,15 +133,15 @@ export default function Hero() {
                 
                 {/* Stats Cards Below Laptop */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="p-2 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 hover:scale-105 duration-300">
+                  <div className="p-2 rounded-lg bg-card border border-border shadow-md hover:shadow-xl hover:shadow-blue-500/20 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
                     <div className="text-lg font-bold text-primary">97.73%</div>
                     <div className="text-xs text-foreground/60">Accuracy</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 hover:scale-105 duration-300">
+                  <div className="p-2 rounded-lg bg-card border border-border shadow-md hover:shadow-xl hover:shadow-purple-500/20 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
                     <div className="text-lg font-bold text-primary">{"<"}100ms</div>
                     <div className="text-xs text-foreground/60">Detection Time</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 hover:scale-105 duration-300">
+                  <div className="p-2 rounded-lg bg-card border border-border shadow-md hover:shadow-xl hover:shadow-cyan-500/20 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
                     <div className="text-lg font-bold text-primary">24/7</div>
                     <div className="text-xs text-foreground/60">Monitoring</div>
                   </div>

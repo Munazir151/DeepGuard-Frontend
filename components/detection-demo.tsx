@@ -166,11 +166,11 @@ export default function DetectionDemo() {
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl -z-10 animate-[float_8s_ease-in-out_infinite] [animation-delay:2s]" />
 
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-6xl font-extrabold mb-6 text-foreground">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl sm:text-6xl font-extrabold mb-6 text-foreground animate-slide-up">
             See <span className="text-primary">AI Detection</span> in Action
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
             Upload any image and watch our AI analyze it in <span className="font-semibold text-primary">real-time</span>. 
           </p>
         </div>
@@ -318,12 +318,12 @@ export default function DetectionDemo() {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-card border-2 border-dashed border-primary/30 rounded-2xl p-8 text-center hover:border-primary/60 transition">
+            <div className="bg-card border-2 border-dashed border-primary/30 rounded-2xl p-8 text-center hover:border-primary/60 hover:shadow-2xl hover:shadow-primary/20 hover:scale-105 transition-all duration-300 group animate-slide-up" style={{ animationDelay: '0.2s' }}>
               <div className="mb-6">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Upload size={32} className="text-primary" />
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 group-hover:shadow-xl group-hover:shadow-primary/40 group-hover:scale-110 transition-all duration-300">
+                  <Upload size={32} className="text-primary group-hover:scale-110 transition-transform" />
                 </div>
-                <h3 className="text-2xl font-semibold mb-2">Upload Media</h3>
+                <h3 className="text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">Upload Media</h3>
                 <p className="text-foreground/60 mb-6">Drag and drop or click to select an image or video file</p>
               </div>
 
@@ -337,7 +337,7 @@ export default function DetectionDemo() {
 
               <Button
                 onClick={() => fileInputRef.current?.click()}
-                className="bg-primary hover:bg-primary/90 mb-4"
+                className="bg-primary hover:bg-primary/90 mb-4 shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/50 hover:scale-105 hover:-translate-y-1 transition-all duration-300"
                 disabled={isAnalyzing}
               >
                 {isAnalyzing ? (
@@ -347,7 +347,7 @@ export default function DetectionDemo() {
                   </>
                 ) : (
                   <>
-                    <Upload size={20} className="mr-2" />
+                    <Upload size={20} className="mr-2 transition-transform group-hover:translate-y-[-2px]" />
                     Choose File
                   </>
                 )}

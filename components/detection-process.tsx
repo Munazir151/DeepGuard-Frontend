@@ -46,11 +46,11 @@ export default function DetectionProcess() {
     <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-foreground">
+        <div className="text-center mb-12 animate-fade-in">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-foreground animate-slide-up">
             Detection Process
           </h2>
-          <p className="text-sm text-foreground/60 max-w-xl mx-auto">
+          <p className="text-sm text-foreground/60 max-w-xl mx-auto animate-slide-up" style={{ animationDelay: '0.1s' }}>
             Advanced ResNet50 AI analyzes images in 5 simple steps with 97.73% accuracy
           </p>
         </div>
@@ -73,24 +73,24 @@ export default function DetectionProcess() {
                 const isPast = index < activeStep
 
                 return (
-                  <div key={index} className="flex flex-col items-center">
+                  <div key={index} className="flex flex-col items-center animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
                     {/* Icon Circle */}
                     <div
-                      className={`w-20 h-20 rounded-xl flex items-center justify-center transition-all duration-300 mb-3 ${
+                      className={`w-20 h-20 rounded-xl flex items-center justify-center transition-all duration-500 mb-3 ${
                         isActive
-                          ? "bg-primary text-white shadow-lg"
+                          ? "bg-primary text-white shadow-2xl shadow-primary/50 scale-110"
                           : isPast
-                          ? "bg-primary/10 text-primary"
+                          ? "bg-primary/10 text-primary shadow-lg"
                           : "bg-card border border-border text-foreground/40"
                       }`}
                     >
-                      <Icon className="w-8 h-8" strokeWidth={2} />
+                      <Icon className={`w-8 h-8 transition-transform duration-500 ${isActive ? 'scale-110' : ''}`} strokeWidth={2} />
                     </div>
 
                     {/* Step Info */}
                     <div className="text-center">
-                      <h3 className={`font-semibold text-sm mb-1 ${
-                        isActive ? "text-foreground" : "text-foreground/60"
+                      <h3 className={`font-semibold text-sm mb-1 transition-colors duration-300 ${
+                        isActive ? "text-primary" : "text-foreground/60"
                       }`}>
                         {step.title}
                       </h3>

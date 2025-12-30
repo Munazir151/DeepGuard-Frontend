@@ -68,14 +68,14 @@ export default function Features() {
               <div
                 key={index}
                 data-index={index}
-                className={`p-6 rounded-xl border border-border bg-card hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 hover:scale-105 transition-all duration-500 group ${
+                className={`p-6 rounded-xl border border-border bg-card shadow-lg hover:shadow-2xl hover:border-primary/50 hover:shadow-primary/20 hover:scale-105 transition-all duration-500 group ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-all group-hover:shadow-lg group-hover:shadow-primary/30">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-all group-hover:shadow-xl group-hover:shadow-primary/40 group-hover:scale-110 duration-300">
                   <Icon size={24} className="text-primary group-hover:scale-110 transition-transform" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+                <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{feature.title}</h3>
                 <p className="text-foreground/60">{feature.description}</p>
               </div>
             )
