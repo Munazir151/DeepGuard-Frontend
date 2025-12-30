@@ -1,6 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
+
+const ThemeContext = createContext<{
+  theme: "light" | "dark"
+  toggleTheme: () => void
+} | null>(null)
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null)
@@ -49,35 +54,17 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
           `,
         }}
       />
-      <div data-theme-toggle={toggleTheme as any}>
+      <ThemeContext.Provider value={{ theme, toggleTheme }}>
         {children}
-      </div>
+      </ThemeContext.Provider>
     </>
   )
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">("light")
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null
-    const initialTheme = savedTheme || "light"
-    setTheme(initialTheme)
-  }, [])
-
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark"
-    const htmlElement = document.documentElement
-    
-    if (newTheme === "dark") {
-      htmlElement.classList.add("dark")
-    } else {
-      htmlElement.classList.remove("dark")
-    }
-    
-    localStorage.setItem("theme", newTheme)
-    setTheme(newTheme)
+  const context = useContext(ThemeContext)
+  if (!context) {
+    throw new Error("useTheme must be used within ThemeProvider")
   }
-
-  return { theme, toggleTheme }
+  return context
 }
